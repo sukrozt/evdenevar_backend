@@ -14,4 +14,4 @@ python -m pytest
 Veritabanı varsayılan olarak bu klasördeki `evdenevar.db` dosyasıdır; başka bir
 adres için `DATABASE_URL` ortam değişkenini kullanın.
 
-Bir yer silinince odaları, bir oda silinince eşyaları da silinir.
+Bir mekan silinince odaları, bir oda silinince eşyaları da silinir.
