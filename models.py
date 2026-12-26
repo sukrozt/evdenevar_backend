@@ -21,7 +21,9 @@ class Location(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, unique=True, index=True)
     
-    rooms = relationship("Room", back_populates="location")
+    rooms = relationship(
+        "Room", back_populates="location", cascade="all, delete-orphan"
+    )
 
 class Room(Base):
     __tablename__ = "rooms"
@@ -30,4 +32,4 @@ class Room(Base):
     location_id = Column(Integer, ForeignKey("locations.id"))
     
     location = relationship("Location", back_populates="rooms")
-    items = relationship("Item", back_populates="room")
+    items = relationship("Item", back_populates="room", cascade="all, delete-orphan")
